@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam & Rihab</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap');
+
+  :root{
+    --wine: #5c1a2b;
+    --wine-deep: #3d0f1c;
+    --rose: #d98a9b;
+    --blush: #f6e4e6;
+    --cream: #fbf3ee;
+    --gold: #c79a5e;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: radial-gradient(ellipse at top, var(--wine) 0%, var(--wine-deep) 70%);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ambient floating particles */
+  .ember{
+    position:fixed;
+    bottom:-10px;
+    border-radius:50%;
+    background: radial-gradient(circle, var(--rose), transparent 70%);
+    opacity:0.55;
+    pointer-events:none;
+    animation: rise linear infinite;
+  }
+
+  @keyframes rise{
+    0%{ transform: translateY(0) translateX(0); opacity:0; }
+    10%{ opacity:0.6; }
+    90%{ opacity:0.4; }
+    100%{ transform: translateY(-110vh) translateX(var(--drift, 20px)); opacity:0; }
+  }
+
+  .wrap{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 8vh 6vw 12vh;
+    position:relative;
+    z-index:2;
+    text-align:center;
+  }
+
+  .names{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(2.6rem, 8vw, 4.6rem);
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 0.4em;
+    opacity:0;
+    animation: fadeUp 1.2s ease forwards;
+  }
+
+  .amp{
+    font-style: italic;
+    color: var(--rose);
+    font-size: 0.7em;
+    position:relative;
+    top: -0.05em;
+  }
+
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.4rem;
+    opacity:0;
+    animation: fadeUp 1s ease 0.15s forwards;
+  }
+
+  .since{
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: rgba(251,243,238,0.55);
+    opacity:0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform: translateY(14px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  /* the counter — signature element */
+  .counter{
+    margin: 5rem 0 4rem;
+    opacity:0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+
+  .counter-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(0.6rem, 3vw, 1.6rem);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .unit{
+    position:relative;
+    padding: 1.4rem 0.4rem 1.1rem;
+    border-radius: 4px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+    border: 1px solid rgba(215,151,151,0.22);
+  }
+
+  .unit-value{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(1.9rem, 6vw, 3.1rem);
+    line-height:1;
+    color: var(--cream);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .unit-label{
+    margin-top: 0.55rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+
+  .pulse-line{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 0.5rem;
+    margin: 2.2rem 0 0;
+    color: rgba(251,243,238,0.45);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+  }
+
+  .dot{
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--rose);
+    animation: beat 1.4s ease-in-out infinite;
+  }
+
+  @keyframes beat{
+    0%, 100%{ transform: scale(1); opacity: 0.5; }
+    50%{ transform: scale(1.6); opacity: 1; }
+  }
+  /* the letter */
+  .letter{
+    margin-top: 5rem;
+    padding: 3rem 2.4rem;
+    background: rgba(0,0,0,0.14);
+    border-top: 1px solid rgba(199,154,94,0.35);
+    border-bottom: 1px solid rgba(199,154,94,0.35);
+    text-align: left;
+    opacity:0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+
+  .letter-mark{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    display:block;
+    margin-bottom: 1.2rem;
+    text-align:center;
+  }
+
+  .letter p{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.15rem, 3vw, 1.4rem);
+    line-height: 1.75;
+    color: rgba(251,243,238,0.92);
+    margin-bottom: 1.1rem;
+  }
+
+  .letter p:last-of-type{ margin-bottom: 0; }
+
+  .signoff{
+    margin-top: 1.6rem;
+    text-align:right;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size: 1.15rem;
+    color: var(--rose);
+  }
+
+  footer{
+    margin-top: 4rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform:uppercase;
+    color: rgba(251,243,238,0.3);
+    opacity:0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  @media (max-width: 420px){
+    .counter-grid{ grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+    .letter{ padding: 2.2rem 1.4rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+    .ember{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="eyebrow">a quiet little proof</div>
+  <div class="names">Sam <span class="amp">&amp;</span> Rihab</div>
+  <div class="since">counting since July 14, 2026 · 3:00 AM</div>
+
+  <div class="counter">
+    <div class="counter-grid">
+      <div class="unit">
+        <div class="unit-value" id="days">00</div>
+        <div class="unit-label">Days</div>
+      </div>
+      <div class="unit">
+        <div class="unit-value" id="hours">00</div>
+        <div class="unit-label">Hours</div>
+      </div>
+      <div class="unit">
+        <div class="unit-value" id="minutes">00</div>
+        <div class="unit-label">Minutes</div>
+      </div>
+      <div class="unit">
+        <div class="unit-value" id="seconds">00</div>
+        <div class="unit-label">Seconds</div>
+      </div>
+    </div>
+    <div class="pulse-line">
+      <span class="dot"></span>
+      <span>and still counting</span>
+    </div>
+  </div>
+
+  <div class="letter">
+    <span class="letter-mark">for Rihab</span>
+    <div id="letter-body"></div>
+    <div class="signoff">— Sam</div>
+  </div>
+
+  <footer>made with care, one second at a time</footer>
+</div>
+
+<script>
+  // ambient embers
+  const body = document.body;
+  for(let i=0;i<18;i++){
+    const e = document.createElement('div');
+    e.className = 'ember';
+    const size = 3 + Math.random()*6;
+    e.style.width = size+'px';
+    e.style.height = size+'px';
+    e.style.left = Math.random()*100+'vw';
+    e.style.setProperty('--drift', (Math.random()*60-30)+'px');
+    e.style.animationDuration = (8 + Math.random()*10)+'s';
+    e.style.animationDelay = (Math.random()*10)+'s';
+    body.appendChild(e);
+  }
+
+  // a different letter each day — cycles through this set, one per calendar day
+  const letters = [
+    ["Six days in, and I already know this isn't a small thing. I built this page because I wanted the days we've had to exist somewhere outside my head — something I could point to and say, look, this is real, this is ours, and it's growing.",
+     "Every number on this page is small on its own. A minute. An hour. But they're stacking up into something I don't want to stop counting. I'm glad it's you I'm counting with.",
+     "Here's to every second this counter still has to climb."],
+    ["I keep opening this page just to watch the seconds move. It shouldn't feel like much, but somehow it does — proof that yesterday happened and today is happening and neither of them get taken back.","You've become the thing I think about between the small stuff. Traffic, work, waiting for the kettle. You slip in anyway."],
+    ["Some days won't need many words. Today's one of them. Just: still here, still counting, still glad it's you.",
+     "The number keeps climbing whether I look at it or not. I like that. I like it more knowing you're on the other end of it."],
+    ["I think what I like most is that this counter doesn't lie or exaggerate. It just adds up, quietly, the same way I think this is adding up for us.",
+     "No big speech today — just wanted you to open this and see the days are still stacking, and so am I."],
+    ["There's something about writing to you knowing you'll read this on a random day, not a special one, that feels more honest than any anniversary card.",
+     "So: ordinary day, ordinary hour, and I still chose to write this. That's the whole message."],
+    ["I don't need the number to be big for this to matter. I just like watching it grow with you attached to it.",
+     "Wherever you're reading this from — hope the day's been kind to you. I'm glad I get to count it with you."],
+    ["Every few days I come back and change what this says, mostly because you deserve more than one message on repeat. But the bottom line stays the same across all of them.",
+     "Still you. Still this. Still counting."]
+  ];
+
+  function renderLetter(){
+    const start = new Date('2026-07-14T03:00:00');
+    const now = new Date();
+    const dayIndex = Math.floor((now - start) / (1000*60*60*24));
+    const idx = ((dayIndex % letters.length) + letters.length) % letters.length;
+    const container = document.getElementById('letter-body');
+    container.innerHTML = '';
+    letters[idx].forEach(text => {
+      const p = document.createElement('p');
+      p.textContent = text;
+      container.appendChild(p);
+    });
+  }
+
+  renderLetter();
+
+  // live counter
+  const start = new Date('2026-07-14T03:00:00');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function tick(){
+    const now = new Date();
+    let diff = Math.max(0, now - start);
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    diff -= days * (1000*60*60*24);
+    const hours = Math.floor(diff / (1000*60*60));
+    diff -= hours * (1000*60*60);
+    const minutes = Math.floor(diff / (1000*60));
+    diff -= minutes * (1000*60);
+    const seconds = Math.floor(diff / 1000);
+
+    document.getElementById('days').textContent = pad(days);
+    document.getElementById('hours').textContent = pad(hours);
+    document.getElementById('minutes').textContent = pad(minutes);
+    document.getElementById('seconds').textContent = pad(seconds);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+
+</body>
+</html>
